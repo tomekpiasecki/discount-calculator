@@ -1,0 +1,48 @@
+{
+    "name": "tomekpiasecki/discount-calculator",
+    "description": "Flexible discount calculator for e-commerce systems",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11",
+        "phpstan/phpstan": "^1",
+        "vimeo/psalm": "^6",
+        "friendsofphp/php-cs-fixer": "^3"
+    },
+    "autoload": {
+        "psr-4": {
+            "TomekPiasecki\\DiscountCalculator\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "TomekPiasecki\\DiscountCalculator\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:coverage": "phpunit --coverage-html coverage",
+        "phpstan": "phpstan analyse src tests --level=max",
+        "psalm": "psalm --show-info=true",
+        "cs:check": "php-cs-fixer fix --dry-run --diff",
+        "cs:fix": "php-cs-fixer fix",
+        "analyze": [
+            "@phpstan",
+            "@psalm"
+        ],
+        "check": [
+            "@cs:check",
+            "@analyze",
+            "@test"
+        ]
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true,
+        "optimize-autoloader": true
+    }
+}
